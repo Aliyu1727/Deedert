@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="robots" content="noindex,nofollow"/>
+    <title>Admin | Deedert_Tech</title>
+    <link rel="stylesheet" href="/admin/admin.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+  </head>
+  <body>
+    <script src="/config.js">
+    </script>
+    <div id="app">
+      <section class="login-wrap">
+        <div class="login-card">
+          <a class="brand" href="/">
+            <span class="mark">D<span>.</span>
+            </span>
+            <span>Deedert_Tech<small>ADMINISTRATION</small>
+            </span>
+          </a>
+          <h1>Welcome back.</h1>
+          <p>Sign in to manage your website.</p>
+          <form id="login">
+            <label>Email<input type="email" name="email" required autocomplete="username"/>
+            </label>
+            <label>Password<input type="password" name="password" required autocomplete="current-password"/>
+            </label>
+            <button>Sign in <span>→</span>
+            </button>
+            <div class="status" aria-live="polite">
+            </div>
+          </form>
+          <a class="back" href="/">← Back to website</a>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/admin/admin.js">
+    </script>
+  </body>
+</html>
