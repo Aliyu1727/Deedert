@@ -144,7 +144,15 @@ async function openDashboard(user) {
     .eq('id', user.id)
     .maybeSingle();
 
-  if (error || !profile || !['admin', 'editor'].includes(profile.role)) {
+  if (error) {
+    console.error('Could not verify the signed-in user role:', error);
+    await supabaseClient.auth.signOut();
+    document.querySelector('#login .status').textContent =
+      'Could not verify administrator access. Check profile table permissions and try again.';
+    return;
+  }
+
+  if (!profile || !['admin', 'editor'].includes(profile.role)) {
     await supabaseClient.auth.signOut();
     document.querySelector('#login .status').textContent =
       'This account does not have administrator access.';

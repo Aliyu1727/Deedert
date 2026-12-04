@@ -17,6 +17,10 @@ insert into public.settings(key,value,is_private) values
 on conflict(key) do nothing;
 alter table public.profiles enable row level security;
 alter table public.products enable row level security; alter table public.services enable row level security; alter table public.news enable row level security; alter table public.gallery enable row level security; alter table public.files enable row level security; alter table public.messages enable row level security; alter table public.service_requests enable row level security; alter table public.settings enable row level security;
+-- Let authenticated users read only their own profile so the admin dashboard
+-- can check the role before rendering. Other profile access remains admin-only.
+grant select on public.profiles to authenticated;
+create policy "users read own profile" on public.profiles for select to authenticated using(id=auth.uid());
 create policy "admins manage profiles" on public.profiles for all to authenticated using(public.is_admin()) with check(public.is_admin());
 create policy "public read active products" on public.products for select to anon,authenticated using(is_active or public.is_admin());
 create policy "admins manage products" on public.products for all to authenticated using(public.is_admin()) with check(public.is_admin());
