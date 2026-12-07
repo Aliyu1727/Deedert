@@ -114,7 +114,7 @@ const exampleServices = [
 // Public business settings are loaded from Supabase and applied below.
 const websiteSettings = {
   business_name: 'Deedert_Tech',
-  whatsapp_number: '',
+  whatsapp_number: 'https://wa.me/message/KJ456V7MAWP5F1',
   phone: '',
   email: 'hello@deedert.tech',
   address: '',
@@ -150,7 +150,7 @@ function makeWhatsAppLink(message) {
   if (!websiteSettings.whatsapp_number) return '#contact';
 
   const phoneNumber = websiteSettings.whatsapp_number.replace(/\D/g, '');
-  return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/message/KJ456V7MAWP5F1${phoneNumber}?text=${encodeURIComponent(message)}`;
 }
 
 // Fetch the public content from Supabase. Fall back to examples for a fresh setup.
